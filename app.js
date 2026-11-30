@@ -199,11 +199,11 @@ const PROTOCOLS = {
     // All joints highlighted
     targetJointIndices: new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]),
     metrics: [
-      { id: "metric-knees", label: "Knee Angles (L / R)", range: "Range: 0°-180°", max: 180 },
-      { id: "metric-hips", label: "Hip Angles (L / R)", range: "Range: 0°-180°", max: 180 },
-      { id: "metric-elbows", label: "Elbow Angles (L / R)", range: "Range: 0°-180°", max: 180 },
-      { id: "metric-shoulders", label: "Shoulder Abduction", range: "Range: 0°-180°", max: 180 },
-      { id: "metric-symmetry", label: "Left / Right Symmetry", range: "Target: > 90%", max: 100 }
+      { id: "metric-knees", label: "Knees (L / R)", range: "0°-180°", max: 180, dual: true },
+      { id: "metric-hips", label: "Hips (L / R)", range: "0°-180°", max: 180, dual: true },
+      { id: "metric-elbows", label: "Elbows (L / R)", range: "0°-180°", max: 180, dual: true },
+      { id: "metric-shoulders", label: "Shoulders (L / R)", range: "0°-180°", max: 180, dual: true },
+      { id: "metric-symmetry", label: "Global Symmetry", range: "> 90%", max: 100, dual: false }
     ]
   }
 };
@@ -930,11 +930,19 @@ function updateStatsPanelDom() {
         if (valElem) {
           setTextIfChanged(valElem, data.val);
           const isGated = typeof data.val === "string" && data.val.includes("Move fully into frame");
+          const isDual = typeof data.val === "string" && data.val.includes(" / ");
+
           if (valElem.classList.contains("metric-gated") !== isGated) {
             valElem.classList.toggle("metric-gated", isGated);
           }
+          if (valElem.classList.contains("metric-dual") !== isDual) {
+            valElem.classList.toggle("metric-dual", isDual);
+          }
           if (itemElem.classList.contains("is-gated") !== isGated) {
             itemElem.classList.toggle("is-gated", isGated);
+          }
+          if (itemElem.classList.contains("is-dual") !== isDual) {
+            itemElem.classList.toggle("is-dual", isDual);
           }
         }
         if (fillElem) {
@@ -1498,11 +1506,11 @@ function analyzeFullBody(isLeftLegVisible, isRightLegVisible, isLeftArmVisible, 
   };
 
   renderProtocolMetricsLive([
-    { label: "Knee Angles (L / R)", val: `${state.metrics.leftKneeAngle}° / ${state.metrics.rightKneeAngle}°`, range: "Range: 0°-180°", pct: (state.metrics.leftKneeAngle / 180) * 100 },
-    { label: "Hip Angles (L / R)", val: `${state.metrics.leftHipAngle}° / ${state.metrics.rightHipAngle}°`, range: "Range: 0°-180°", pct: (state.metrics.leftHipAngle / 180) * 100 },
-    { label: "Elbow Angles (L / R)", val: `${state.metrics.leftElbowAngle}° / ${state.metrics.rightElbowAngle}°`, range: "Range: 0°-180°", pct: (state.metrics.leftElbowAngle / 180) * 100 },
-    { label: "Shoulder Abduction", val: `${state.metrics.leftShoulderAngle}° / ${state.metrics.rightShoulderAngle}°`, range: "Range: 0°-180°", pct: (state.metrics.leftShoulderAngle / 180) * 100 },
-    { label: "Left / Right Symmetry", val: `${globalSym}%`, range: "Target: > 90%", pct: globalSym }
+    { label: "Knees (L / R)", val: `${state.metrics.leftKneeAngle}° / ${state.metrics.rightKneeAngle}°`, range: "0°-180°", pct: 0 },
+    { label: "Hips (L / R)", val: `${state.metrics.leftHipAngle}° / ${state.metrics.rightHipAngle}°`, range: "0°-180°", pct: 0 },
+    { label: "Elbows (L / R)", val: `${state.metrics.leftElbowAngle}° / ${state.metrics.rightElbowAngle}°`, range: "0°-180°", pct: 0 },
+    { label: "Shoulders (L / R)", val: `${state.metrics.leftShoulderAngle}° / ${state.metrics.rightShoulderAngle}°`, range: "0°-180°", pct: 0 },
+    { label: "Global Symmetry", val: `${globalSym}%`, range: "> 90%", pct: globalSym }
   ]);
 }
 
@@ -1516,15 +1524,17 @@ function rebuildStatsPanel(protocolId) {
 
   let html = "";
   for (const m of protocol.metrics) {
+    const isDual = !!m.dual;
+    const initialVal = isDual ? "--° / --°" : "--°";
     html += `
-      <div class="metric-item" data-metric-id="${m.id}">
+      <div class="metric-item ${isDual ? 'is-dual' : ''}" data-metric-id="${m.id}">
         <div class="metric-info">
-          <span class="metric-name">${m.label}</span>
+          <span class="metric-name" title="${m.label}">${m.label}</span>
           <span class="metric-range">${m.range}</span>
         </div>
         <div class="metric-value-wrap">
-          <span class="metric-value" id="val-${m.id}">--°</span>
-          <div class="meter-bar"><div class="meter-fill" id="meter-${m.id}" style="width: 0%"></div></div>
+          <span class="metric-value ${isDual ? 'metric-dual' : ''}" id="val-${m.id}">${initialVal}</span>
+          <div class="meter-bar" style="${isDual ? 'display: none !important;' : ''}"><div class="meter-fill" id="meter-${m.id}" style="width: 0%"></div></div>
         </div>
       </div>
     `;
