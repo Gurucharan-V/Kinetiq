@@ -3,7 +3,7 @@
 Kinetiq is a real-time clinical biomechanics and physiotherapy coaching web application powered by MediaPipe Pose and 3D vector geometry. It provides instantaneous joint angle tracking, form validation, rep counting, and rehabilitation reporting directly in the browser with zero installation.
 
 🔗 **Live Public Demo**: [https://gurucharan-v.github.io/Kinetiq/](https://gurucharan-v.github.io/Kinetiq/)  
-🎥 **Project Walkthrough Video**: Included below (`kinetiq-demo-walkthrough.webm`) covering all clinical protocols, live rep counting, 3D joint telemetry, and the therapist clinical summary.
+🎥 **Project Walkthrough Video**: [Watch / Download kinetiq-demo-walkthrough.webm (GitHub Release v1.0.0)](https://github.com/Gurucharan-V/Kinetiq/releases/download/v1.0.0/kinetiq-demo-walkthrough.webm) — A complete manual-style walkthrough covering all 4 clinical protocols, live rep counting, 3D joint telemetry, calibration, and therapist clinical summary.
 
 ---
 
