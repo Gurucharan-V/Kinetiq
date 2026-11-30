@@ -1,0 +1,7 @@
+# Logs and system files
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+.vscode/
+.idea/

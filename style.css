@@ -1,0 +1,1985 @@
+/* ==========================================================================
+   Kinetiq - AI Physiotherapy Coach Styles
+   Design: Calm Clinical Health App (Soft Sage / Emerald & Pure White)
+   Optimized for Laptop Displays and Fluid Workspaces
+   ========================================================================== */
+
+:root {
+  /* Calm Health App Palette */
+  --bg-page: #F8FAF9;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FBFDFB;
+  --border-card: #E2ECE5;
+  --border-card-hover: #CDE0D3;
+
+  /* Typography Colors */
+  --text-heading: #134E48;
+  --text-body: #374151;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+
+  /* Health Accents */
+  --primary-green: #10B981;
+  --primary-green-hover: #059669;
+  --primary-green-active: #047857;
+  --light-green-fill: #ECFDF5;
+  --light-green-subtle: #F0FDF4;
+  --light-green-border: #A7F3D0;
+
+  /* Clinical Status & Feedback */
+  --status-good: #10B981;
+  --status-caution: #F59E0B;
+  --status-warning: #EF4444;
+  --warning-fill: #FEF2F2;
+  --warning-border: #FECACA;
+  --caution-fill: #FFFBEB;
+  --caution-border: #FDE68A;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Geometry & Curves */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Calm Elevation */
+  --shadow-soft: 0 2px 12px rgba(20, 60, 40, 0.05);
+  --shadow-hover: 0 6px 18px rgba(20, 60, 40, 0.09);
+  --shadow-active: 0 1px 4px rgba(20, 60, 40, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App Shell Layout */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Header Component (Clean Clinical Top Bar)
+   ========================================================================== */
+.app-header {
+  height: 62px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--border-card);
+  box-shadow: 0 1px 3px rgba(20, 60, 40, 0.03);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--light-green-fill);
+  border: 1px solid var(--light-green-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-green);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.brand-icon:hover {
+  transform: scale(1.05);
+}
+
+.brand-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-heading);
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.header-center {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Navigation Tabs */
+.app-nav-tabs {
+  display: flex;
+  align-items: center;
+  background-color: var(--light-green-subtle);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-full);
+  padding: 3px;
+  gap: 3px;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-tab:hover {
+  color: var(--primary-green-hover);
+  background-color: rgba(236, 253, 245, 0.7);
+}
+
+.nav-tab.active {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+}
+
+.tab-icon {
+  font-size: 13px;
+}
+
+/* Exercise Protocol Selector */
+.exercise-select-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-full);
+  padding: 4px 12px 4px 14px;
+}
+
+.control-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.custom-select {
+  background: transparent;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-heading);
+  cursor: pointer;
+  outline: none;
+}
+
+.custom-select option {
+  background-color: #FFFFFF;
+  color: var(--text-body);
+}
+
+/* Header Controls */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fps-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background-color: var(--light-green-fill);
+  border: 1px solid var(--light-green-border);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.fps-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--primary-green);
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+.fps-label {
+  color: var(--primary-green-hover);
+  font-weight: 600;
+}
+
+.fps-val {
+  color: var(--text-heading);
+  min-width: 16px;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Buttons (Pill-Shaped Calm Health Styles)
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  outline: none;
+  line-height: 1;
+}
+
+.btn-primary, .btn-accent {
+  background-color: var(--primary-green);
+  color: #FFFFFF;
+  border: 1.5px solid var(--primary-green);
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+}
+
+.btn-primary:hover, .btn-accent:hover {
+  background-color: var(--primary-green-hover);
+  border-color: var(--primary-green-hover);
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active, .btn-accent:active {
+  background-color: var(--primary-green-active);
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background-color: #FFFFFF;
+  color: var(--primary-green);
+  border: 1.5px solid var(--primary-green);
+  box-shadow: 0 1px 3px rgba(20, 60, 40, 0.04);
+}
+
+.btn-outline:hover {
+  background-color: var(--light-green-fill);
+  color: var(--primary-green-hover);
+  border-color: var(--primary-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.12);
+}
+
+/* Secondary Danger Style (Clear Outline for Active Camera Stop) */
+.btn-danger, .btn.btn-danger {
+  background-color: #FFFFFF;
+  color: var(--status-warning);
+  border: 1.5px solid var(--status-warning);
+  box-shadow: 0 1px 3px rgba(239, 68, 68, 0.08);
+}
+
+.btn-danger:hover, .btn.btn-danger:hover {
+  background-color: var(--warning-fill);
+  color: #DC2626;
+  border-color: #DC2626;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Main Viewport Layout (Optimized for Laptop Screens: 1366x768 / 1440x900)
+   ========================================================================== */
+.main-viewport {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(360px, 420px);
+  align-items: start;
+  gap: 20px;
+  padding: 16px 28px;
+  max-width: 1540px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Left Camera & Vision Canvas Panel (Sticky 80px, 16/9 Aspect Ratio)
+   ========================================================================== */
+.stage-container {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 80px;
+  width: 100%;
+}
+
+.video-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #0F172A;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#webcam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #0F172A; /* Backdrop behind video */
+  border-radius: var(--radius-lg);
+  z-index: 1;
+}
+
+/* Overlay Canvas: 100% Transparent so Video Plays Undisturbed */
+#output-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: var(--radius-lg);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.video-canvas-wrapper.mirrored #webcam,
+.video-canvas-wrapper.mirrored #output-canvas {
+  transform: scaleX(-1);
+}
+
+/* Onboarding Note Chip on the Camera Panel */
+.stage-onboarding-chip {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-full);
+  padding: 5px 13px;
+  box-shadow: 0 2px 8px rgba(20, 60, 40, 0.05);
+  pointer-events: none;
+}
+
+.onboarding-badge {
+  background-color: var(--light-green-fill);
+  color: var(--primary-green-hover);
+  font-weight: 700;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--light-green-border);
+}
+
+.onboarding-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+/* Stage Placeholder (Camera Paused or Access Needed) */
+.stage-placeholder {
+  position: absolute;
+  inset: 0;
+  background-color: #FFFFFF;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  transition: opacity 0.2s ease;
+}
+
+.stage-placeholder.hidden,
+.hidden {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+.placeholder-card {
+  max-width: 460px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pulse-indicator {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--light-green-fill);
+  border: 1.5px solid var(--light-green-border);
+  color: var(--primary-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.pulse-indicator svg {
+  width: 28px;
+  height: 28px;
+}
+
+.placeholder-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 6px;
+}
+
+.placeholder-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+/* Onboarding Note Card inside Placeholder */
+.onboarding-tip-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--light-green-subtle);
+  border: 1px solid var(--light-green-border);
+  border-radius: var(--radius-md);
+  padding: 9px 13px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.tip-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.tip-text {
+  font-size: 12px;
+  color: var(--text-heading);
+  line-height: 1.4;
+}
+
+.placeholder-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Friendly Camera Permission Denial Card */
+.camera-denied-card {
+  max-width: 480px;
+}
+
+.denied-icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--warning-fill);
+  border: 1.5px solid var(--warning-border);
+  color: var(--status-warning);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.denied-icon-wrap svg {
+  width: 26px;
+  height: 26px;
+}
+
+.denied-intro {
+  font-size: 13px;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.denied-steps-box {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  text-align: left;
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.denied-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--text-body);
+  line-height: 1.4;
+}
+
+.step-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--light-green-fill);
+  color: var(--text-heading);
+  font-weight: 700;
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Video Stage Controls Bar (Overlay) */
+.stage-controls {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-card);
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 2px 10px rgba(20, 60, 40, 0.08);
+}
+
+.stage-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.stage-btn:hover {
+  background-color: var(--light-green-fill);
+  color: var(--primary-green-hover);
+}
+
+.stage-btn.active {
+  background-color: var(--light-green-fill);
+  color: var(--primary-green-hover);
+  border-color: var(--light-green-border);
+}
+
+/* ==========================================================================
+   Right Stats & Telemetry Side Panel (Calm Health Dashboard)
+   ========================================================================== */
+.telemetry-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  height: 100%;
+  padding-right: 4px;
+}
+
+.telemetry-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.telemetry-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.telemetry-panel::-webkit-scrollbar-thumb {
+  background: var(--border-card);
+  border-radius: 4px;
+}
+
+.telemetry-panel::-webkit-scrollbar-thumb:hover {
+  background: var(--border-card-hover);
+}
+
+/* Standard Calm Cards */
+.telemetry-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 16px 18px;
+  contain: layout paint;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.telemetry-card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-card-hover);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.card-header h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-heading);
+  letter-spacing: -0.01em;
+}
+
+.card-subtitle {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  display: block;
+}
+
+.mode-badge {
+  background-color: var(--light-green-fill);
+  border: 1px solid var(--light-green-border);
+  color: var(--primary-green-hover);
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.status-live {
+  color: var(--primary-green-hover);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Repetition Counter & Phase Card */
+.rep-card {
+  border-top: 3.5px solid var(--primary-green);
+  contain: layout paint;
+}
+
+.hud-phase-pill {
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: all 0.2s ease;
+}
+
+.hud-phase-pill.standing {
+  background-color: var(--light-green-fill);
+  color: var(--text-heading);
+  border: 1px solid var(--light-green-border);
+}
+
+.hud-phase-pill.going-down {
+  background-color: var(--caution-fill);
+  color: #92400E;
+  border: 1px solid var(--caution-border);
+}
+
+.hud-phase-pill.up {
+  background-color: var(--light-green-fill);
+  color: var(--text-heading);
+  border: 1px solid var(--light-green-border);
+}
+
+.rep-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.rep-number-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rep-count {
+  font-family: var(--font-sans);
+  font-size: 60px;
+  font-weight: 800;
+  color: var(--primary-green-hover);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  min-width: 80px;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rep-count.pulse {
+  transform: scale(1.12);
+  color: var(--primary-green);
+}
+
+.rep-unit {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+.rep-progress-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rep-progress-bar {
+  height: 10px;
+  background-color: var(--light-green-subtle);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.rep-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10B981, #34D399);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.rep-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.rep-progress-labels strong {
+  color: var(--text-heading);
+  font-family: var(--font-mono);
+  min-width: 48px;
+  display: inline-block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Phase Steps Progression Bar */
+.hud-rep-phase-bar {
+  display: flex;
+  background-color: var(--light-green-subtle);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 3px;
+}
+
+.phase-step {
+  flex: 1;
+  text-align: center;
+  padding: 5px 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.phase-step.active {
+  background-color: #FFFFFF;
+  color: var(--primary-green-hover);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(20, 60, 40, 0.06);
+}
+
+/* Real-Time Form Warning Banner & Score Card (Fixed Height, Line-Clamp 2) */
+.banner-card {
+  padding: 0;
+  overflow: hidden;
+  height: 84px;
+  min-height: 84px;
+  max-height: 84px;
+  box-sizing: border-box;
+  contain: layout paint;
+}
+
+.coach-hud-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Good Form (Gentle Mint) */
+.coach-hud-banner.form-banner-ok {
+  background-color: var(--light-green-fill);
+  border: 1.5px solid var(--light-green-border);
+  color: var(--text-heading);
+}
+
+.coach-hud-banner.form-banner-ok .coach-avatar {
+  background-color: #FFFFFF;
+  color: var(--primary-green-hover);
+  border: 1px solid var(--light-green-border);
+}
+
+.coach-hud-banner.form-banner-ok .form-score-badge {
+  background-color: #FFFFFF;
+  border: 1px solid var(--light-green-border);
+}
+
+.coach-hud-banner.form-banner-ok .score-value {
+  color: var(--primary-green-hover);
+}
+
+/* Bad Form Warning (Soft Coral) */
+.coach-hud-banner.form-banner-error {
+  background-color: var(--warning-fill);
+  border: 1.5px solid var(--warning-border);
+  color: #991B1B;
+}
+
+.coach-hud-banner.form-banner-error .coach-avatar {
+  background-color: #FFFFFF;
+  color: var(--status-warning);
+  border: 1px solid var(--warning-border);
+}
+
+.coach-hud-banner.form-banner-error .form-score-badge {
+  background-color: #FFFFFF;
+  border: 1px solid var(--warning-border);
+}
+
+.coach-hud-banner.form-banner-error .score-value {
+  color: var(--status-warning);
+}
+
+.coach-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.coach-content {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.coach-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 2px;
+  overflow: hidden;
+}
+
+.coach-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.fault-tag-pill {
+  background-color: #FFFFFF;
+  color: var(--status-warning);
+  border: 1px solid var(--warning-border);
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.coach-message {
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.92;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 32px;
+  min-height: 32px;
+  max-height: 32px;
+  box-sizing: border-box;
+}
+
+.form-score-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  width: 76px;
+  min-width: 76px;
+  max-width: 76px;
+  box-sizing: border-box;
+}
+
+.score-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.score-value {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  min-width: 52px;
+  text-align: center;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ==========================================================================
+   Joint Angles & Symmetry Grid
+   ========================================================================== */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.metric-item {
+  background-color: var(--light-green-subtle);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  height: 64px;
+  min-height: 64px;
+  max-height: 64px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.metric-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metric-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metric-range {
+  font-size: 9.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.metric-value-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--primary-green-hover);
+  width: 54px;
+  min-width: 54px;
+  max-width: 54px;
+  text-align: left;
+  display: inline-block;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Visibility-Gated Warning Pill (Eliminates horizontal meter-bar crossover) */
+.metric-value.metric-gated,
+.metric-item.is-gated .metric-value {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #B45309;
+  background-color: #FEF3C7;
+  border: 1px solid #FDE68A;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  display: inline-block;
+}
+
+.metric-value.metric-gated ~ .meter-bar,
+.metric-item.is-gated .meter-bar {
+  display: none !important;
+}
+
+.meter-bar {
+  flex: 1;
+  min-width: 50px;
+  height: 5px;
+  background-color: #E2E8F0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background-color: var(--primary-green);
+  border-radius: var(--radius-full);
+  transition: width 0.15s ease;
+}
+
+/* ==========================================================================
+   Rep Form Log Card
+   ========================================================================== */
+.rep-log-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.rep-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 190px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.rep-history-empty {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 20px 14px;
+  background-color: var(--light-green-subtle);
+  border: 1px dashed var(--border-card);
+  border-radius: var(--radius-md);
+}
+
+.rep-log-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  font-size: 11.5px;
+  transition: all 0.2s ease;
+}
+
+.rep-log-item:hover {
+  border-color: var(--primary-green);
+  background-color: var(--light-green-subtle);
+}
+
+.rep-log-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rep-log-number {
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.rep-log-issue-tag {
+  color: var(--text-secondary);
+  font-size: 10.5px;
+}
+
+.rep-log-score {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  font-size: 10.5px;
+}
+
+.rep-log-score.high {
+  background-color: var(--light-green-fill);
+  color: var(--text-heading);
+  border: 1px solid var(--light-green-border);
+}
+
+.rep-log-score.mid {
+  background-color: var(--caution-fill);
+  color: #92400E;
+  border: 1px solid var(--caution-border);
+}
+
+.rep-log-score.low {
+  background-color: var(--warning-fill);
+  color: #991B1B;
+  border: 1px solid var(--warning-border);
+}
+
+/* ==========================================================================
+   Vision Engine Status Card
+   ========================================================================== */
+.session-card {
+  padding: 14px 18px;
+}
+
+.engine-badge {
+  background-color: var(--light-green-fill);
+  border: 1px solid var(--light-green-border);
+  color: var(--primary-green-hover);
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.session-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.session-stat-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.stat-muted {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.stat-bold {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-heading);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ==========================================================================
+   Therapist Summary Viewport (Clinical Progress Records)
+   ========================================================================== */
+.therapist-viewport {
+  flex: 1;
+  padding: 24px 32px;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.therapist-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header & Action Bar */
+.therapist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 20px 24px;
+}
+
+.therapist-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-heading);
+  margin-bottom: 3px;
+}
+
+.therapist-subtitle {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.therapist-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* KPI Metrics Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.kpi-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+}
+
+.kpi-card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-card-hover);
+}
+
+.kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.kpi-val {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.kpi-val.highlight {
+  color: var(--primary-green-hover);
+}
+
+.kpi-val.fault-text {
+  font-size: 16px;
+  line-height: 1.3;
+  color: #991B1B;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.kpi-sub {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Therapist Cards (Chart & Table) */
+.therapist-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 20px 24px;
+}
+
+.card-title-group h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 3px;
+}
+
+.card-desc {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.chart-legend {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-heading);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--primary-green);
+  display: inline-block;
+}
+
+.chart-canvas-wrap {
+  position: relative;
+  width: 100%;
+  margin-top: 14px;
+  background-color: #FFFFFF;
+}
+
+#progress-chart-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-empty-msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+  background-color: var(--light-green-subtle);
+  border: 1px dashed var(--border-card);
+  border-radius: var(--radius-md);
+}
+
+/* Therapist Sessions Table */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 14px;
+}
+
+.therapist-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.therapist-table th {
+  background-color: var(--light-green-subtle);
+  color: var(--text-heading);
+  font-weight: 700;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border-card);
+}
+
+.therapist-table th:first-child {
+  border-top-left-radius: var(--radius-md);
+}
+
+.therapist-table th:last-child {
+  border-top-right-radius: var(--radius-md);
+}
+
+.therapist-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-card);
+  color: var(--text-body);
+  vertical-align: middle;
+}
+
+.therapist-table tbody tr:nth-child(even) {
+  background-color: #F8FAF9;
+}
+
+.therapist-table tbody tr:hover {
+  background-color: var(--light-green-fill);
+}
+
+.table-date {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.table-reps {
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.table-score-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.table-score-badge.score-high {
+  background-color: var(--light-green-fill);
+  color: var(--text-heading);
+  border: 1px solid var(--light-green-border);
+}
+
+.table-score-badge.score-mid {
+  background-color: var(--caution-fill);
+  color: #92400E;
+  border: 1px solid var(--caution-border);
+}
+
+.table-score-badge.score-low {
+  background-color: var(--warning-fill);
+  color: #991B1B;
+  border: 1px solid var(--warning-border);
+}
+
+.table-issue-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.table-issue-tag.issue-clean {
+  background-color: var(--light-green-fill);
+  color: var(--text-heading);
+  border: 1px solid var(--light-green-border);
+}
+
+.table-issue-tag.issue-fault {
+  background-color: var(--warning-fill);
+  color: var(--status-warning);
+  border: 1px solid var(--warning-border);
+}
+
+.table-del-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.table-del-btn:hover {
+  color: var(--status-warning);
+  background-color: var(--warning-fill);
+  border-color: var(--warning-border);
+}
+
+.table-empty-msg {
+  padding: 28px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+  background-color: var(--light-green-subtle);
+  border: 1px dashed var(--border-card);
+  border-radius: var(--radius-md);
+  margin-top: 10px;
+}
+
+.session-count-badge {
+  background-color: var(--light-green-fill);
+  border: 1px solid var(--light-green-border);
+  color: var(--text-heading);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-left: 3.5px solid var(--primary-green);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgba(20, 60, 40, 0.12);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-heading);
+  animation: slide-in 0.25s ease;
+}
+
+.toast.toast-error, .toast.toast-warn {
+  border-left-color: var(--status-warning);
+  color: #991B1B;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ==========================================================================
+   Responsive Adaptations (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .main-viewport {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .stage-container {
+    min-height: 420px;
+  }
+
+  .telemetry-panel {
+    height: auto;
+    max-height: none;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    height: auto;
+    padding: 10px 14px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .main-viewport {
+    padding: 12px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Calibration Modal Overlay
+   ========================================================================== */
+.calibration-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.25s ease;
+}
+
+.calibration-card {
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--light-green-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
+  padding: 28px 36px;
+  text-align: center;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.calibration-pulse {
+  font-size: 32px;
+  margin-bottom: 12px;
+  animation: pulse-dot 1.5s infinite ease-in-out;
+}
+
+.calibration-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-heading);
+  margin-bottom: 6px;
+}
+
+.calibration-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.calib-countdown {
+  font-family: var(--font-mono);
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--primary-green-hover);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.calib-progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--light-green-subtle);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+}
+
+.calib-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #10B981, #059669);
+  transition: width 0.1s linear;
+}
+
+/* ==========================================================================
+   Debug Panel (Raw vs 1€ Smoothed Angles)
+   ========================================================================== */
+.debug-panel {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 380px;
+  max-height: calc(100% - 76px);
+  z-index: 30;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(20, 60, 40, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slide-in 0.25s ease;
+}
+
+.debug-header {
+  padding: 10px 14px;
+  background-color: var(--light-green-subtle);
+  border-bottom: 1px solid var(--border-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.debug-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.debug-badge {
+  background-color: var(--light-green-fill);
+  border: 1px solid var(--light-green-border);
+  color: var(--primary-green-hover);
+  font-weight: 700;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+}
+
+.debug-header h4 {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.debug-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  line-height: 1;
+}
+
+.debug-close-btn:hover {
+  color: var(--status-warning);
+}
+
+.debug-table-wrap {
+  overflow-y: auto;
+  max-height: 320px;
+}
+
+.debug-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.debug-table th {
+  background-color: #FFFFFF;
+  color: var(--text-secondary);
+  font-weight: 600;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-card);
+  text-align: left;
+}
+
+.debug-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-card);
+  font-family: var(--font-mono);
+  color: var(--text-body);
+}
+
+.debug-table tr:hover {
+  background-color: var(--light-green-subtle);
+}
+
+/* ==========================================================================
+   Symmetry & Alignment Tilt Chips
+   ========================================================================== */
+.symmetry-badge {
+  background-color: var(--light-green-fill);
+  border: 1px solid var(--light-green-border);
+  color: var(--text-heading);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11.5px;
+  font-weight: 600;
+  min-width: 115px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.symmetry-badge strong {
+  color: var(--primary-green-hover);
+  font-family: var(--font-mono);
+  min-width: 44px;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.tilt-bar-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-card);
+}
+
+.tilt-chip {
+  background-color: var(--light-green-subtle);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tilt-chip strong {
+  color: var(--text-heading);
+  font-family: var(--font-mono);
+  min-width: 28px;
+  display: inline-block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.tilt-chip.baseline-chip strong {
+  color: var(--primary-green-hover);
+}
+
+/* ==========================================================================
+   Protocol Instruction Bar & Table Pills
+   ========================================================================== */
+.protocol-instruction-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  margin-top: 10px;
+  box-shadow: var(--shadow-soft);
+  flex-shrink: 0;
+}
+
+.protocol-instruction-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.protocol-instruction-content {
+  font-size: 13px;
+  color: var(--text-body);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.protocol-instruction-name {
+  color: var(--primary-green-hover);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.protocol-instruction-text {
+  color: var(--text-body);
+}
+
+.protocol-cell-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  background-color: var(--light-green-fill);
+  color: var(--primary-green-hover);
+  border: 1px solid var(--light-green-border);
+  white-space: nowrap;
+}

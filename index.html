@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetiq - AI Physiotherapy Coach</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header with Clean Health App Branding -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" title="Kinetiq Health">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-name">Kinetiq</h1>
+          <span class="brand-tagline">Clinical Movement Health</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <!-- Navigation Tab Switcher -->
+        <nav class="app-nav-tabs">
+          <button id="tab-btn-live" class="nav-tab active">
+            <span class="tab-icon">⚡</span>
+            <span class="tab-label">Live Coach</span>
+          </button>
+          <button id="tab-btn-therapist" class="nav-tab">
+            <span class="tab-icon">📋</span>
+            <span class="tab-label">Therapist Summary</span>
+          </button>
+        </nav>
+
+        <div class="exercise-select-wrapper" id="exercise-select-wrapper">
+          <label for="exercise-select" class="control-label">Protocol:</label>
+          <select id="exercise-select" class="custom-select">
+            <option value="squat">Squat Form &amp; Flexion</option>
+            <option value="shoulder">Bilateral Shoulder Abduction</option>
+            <option value="spine">Spine &amp; Posture Alignment</option>
+            <option value="fullbody">Full-Body Biomechanics (Free)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="fps-badge" title="Vision inference frame rate">
+          <span class="fps-dot" id="fps-dot"></span>
+          <span class="fps-label">FPS:</span>
+          <span class="fps-val" id="fps-val">0</span>
+        </div>
+
+        <button id="btn-sample-video" class="btn btn-outline" title="Practice with pre-recorded exercise video">
+          <span class="btn-icon">🎬</span>
+          <span class="btn-text">Use Sample Video</span>
+        </button>
+
+        <button id="btn-toggle-cam" class="btn btn-primary">
+          <span class="btn-icon" id="btn-cam-icon">▶</span>
+          <span class="btn-text" id="btn-cam-text">Start Camera</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hidden file input for uploading custom exercise video -->
+    <input type="file" id="video-file-input" accept="video/*" style="display: none;" />
+
+    <!-- View 1: Live Coach Viewport -->
+    <main class="main-viewport tab-view active" id="view-live-coach">
+      <!-- Left: Large Camera & Skeleton Canvas Panel -->
+      <section class="stage-container">
+        <div class="video-canvas-wrapper" id="video-wrapper">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="output-canvas"></canvas>
+
+          <!-- Onboarding Note Chip on the Camera Panel -->
+          <div class="stage-onboarding-chip" id="stage-onboarding-chip">
+            <span class="onboarding-badge">Setup Note</span>
+            <span class="onboarding-text">Stand sideways, keep your full body in the frame</span>
+          </div>
+
+          <!-- Stage Placeholder: Normal State & Friendly Camera Denial State -->
+          <div id="stage-placeholder" class="stage-placeholder">
+            <!-- Normal Welcome Card -->
+            <div class="placeholder-card" id="camera-normal-box">
+              <div class="pulse-indicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                </svg>
+              </div>
+              <h3 id="placeholder-title">Ready for Movement Tracking</h3>
+              <p id="placeholder-desc">Click "Start Camera" to begin on-device physiotherapy coaching, or explore using the sample video.</p>
+              
+              <!-- Onboarding Note Banner inside Welcome Card -->
+              <div class="onboarding-tip-card">
+                <div class="tip-icon">💡</div>
+                <div class="tip-text">
+                  <strong>Onboarding Note:</strong> Stand sideways, keep your full body in the frame for accurate joint angles.
+                </div>
+              </div>
+
+              <div class="placeholder-actions">
+                <button id="btn-start-hero" class="btn btn-primary">Start Camera</button>
+                <button id="btn-sample-video-hero" class="btn btn-outline">🎬 Use Sample Video</button>
+                <button id="btn-demo-mode" class="btn btn-outline">Demo Stream</button>
+              </div>
+            </div>
+
+            <!-- Friendly Camera Permission Denial Card -->
+            <div class="placeholder-card camera-denied-card" id="camera-denied-box" style="display: none;">
+              <div class="denied-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"></path>
+                  <path d="M23 7l-7 5 7 5V7z"></path>
+                  <line x1="1" y1="1" x2="23" y2="23" stroke="#DC2626" stroke-width="2.5"></line>
+                </svg>
+              </div>
+              <h3>Camera Access Needed</h3>
+              <p class="denied-intro">We need your camera to analyze your squat form and provide real-time biomechanical feedback. All video is processed 100% locally on your laptop and is never recorded or uploaded.</p>
+
+              <div class="denied-steps-box">
+                <div class="denied-step">
+                  <span class="step-num">1</span>
+                  <span>Look for the camera / lock icon 🔒 in your browser's address bar.</span>
+                </div>
+                <div class="denied-step">
+                  <span class="step-num">2</span>
+                  <span>Switch permissions to <strong>Allow</strong> camera access for this site.</span>
+                </div>
+                <div class="denied-step">
+                  <span class="step-num">3</span>
+                  <span>Click <strong>Try Camera Again</strong> below, or test with our sample video.</span>
+                </div>
+              </div>
+
+              <div class="placeholder-actions">
+                <button id="btn-retry-camera" class="btn btn-primary">🔄 Try Camera Again</button>
+                <button id="btn-sample-video-denied" class="btn btn-outline">🎬 Use Sample Video Instead</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Controls Overlay Bar -->
+          <div class="stage-controls">
+            <button id="btn-toggle-mirror" class="stage-btn" title="Mirror view">
+              <span class="stage-btn-icon">⇄</span> Mirror
+            </button>
+            <button id="btn-toggle-skeleton" class="stage-btn active" title="Toggle skeleton overlay">
+              <span class="stage-btn-icon">⚡</span> Skeleton Overlay
+            </button>
+            <button id="btn-toggle-angles" class="stage-btn active" title="Toggle joint angles">
+              <span class="stage-btn-icon">∠</span> Joint Angles
+            </button>
+            <button id="btn-calibrate" class="stage-btn" title="3-second neutral standing calibration">
+              <span class="stage-btn-icon">🎯</span> Calibrate
+            </button>
+            <button id="btn-toggle-debug" class="stage-btn" title="Toggle raw vs 1€ smoothed angles debug panel">
+              <span class="stage-btn-icon">🔬</span> Debug
+            </button>
+          </div>
+
+          <!-- 3-Second Calibration Modal Overlay -->
+          <div id="calibration-overlay" class="calibration-overlay" style="display: none;">
+            <div class="calibration-card">
+              <div class="calibration-pulse">🎯</div>
+              <h3 id="calib-title">Stand still, facing the camera</h3>
+              <p id="calib-desc">Recording neutral standing baseline angles for anatomical posture reference.</p>
+              <div class="calib-countdown" id="calib-countdown">3</div>
+              <div class="calib-progress-track">
+                <div class="calib-progress-bar" id="calib-progress-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Raw vs Smoothed Biomechanical Angles Debug Panel -->
+          <div id="debug-panel" class="debug-panel" style="display: none;">
+            <div class="debug-header">
+              <div class="debug-title-wrap">
+                <span class="debug-badge">1€ Filter</span>
+                <h4>Raw 3D vs Smoothed Angles</h4>
+              </div>
+              <button id="btn-close-debug" class="debug-close-btn" title="Close debug panel">&times;</button>
+            </div>
+            <div class="debug-table-wrap">
+              <table class="debug-table">
+                <thead>
+                  <tr>
+                    <th>Joint / Vector</th>
+                    <th>Raw 3D</th>
+                    <th>Smoothed</th>
+                    <th>Baseline</th>
+                  </tr>
+                </thead>
+                <tbody id="debug-table-body">
+                  <!-- Dynamically rendered -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- One-Line Protocol Instruction Bar Under Camera -->
+        <div class="protocol-instruction-bar" id="protocol-instruction-bar">
+          <div class="protocol-instruction-icon">📋</div>
+          <div class="protocol-instruction-content">
+            <strong class="protocol-instruction-name" id="protocol-instruction-name">Squat Form &amp; Flexion:</strong>
+            <span class="protocol-instruction-text" id="protocol-instruction-text">Stand sideways, keep your full body in the frame, bend knees to initiate squat</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Real-Time Physiotherapy Stats & Telemetry Side Panel -->
+      <aside class="telemetry-panel">
+        <!-- Repetition & Phase HUD Card -->
+        <div class="telemetry-card rep-card">
+          <div class="card-header">
+            <div>
+              <h3>Squat Rep Counter</h3>
+              <span class="card-subtitle">Real-Time Biomechanical Tracking</span>
+            </div>
+            <span class="hud-phase-pill standing" id="hud-phase-pill">Standing</span>
+          </div>
+          <div class="rep-display">
+            <div class="rep-number-box">
+              <span class="rep-count" id="rep-count">0</span>
+              <span id="hud-large-rep-count" style="display: none;">0</span>
+              <span class="rep-unit">Completed Reps</span>
+            </div>
+            <div class="rep-progress-wrap">
+              <div class="rep-progress-bar">
+                <div class="rep-progress-fill" id="rep-progress-fill" style="width: 0%"></div>
+              </div>
+              <div class="rep-progress-labels">
+                <span id="rep-target-label">Target: 10 reps</span>
+                <span id="rep-streak-label">Knee: <strong id="hud-knee-angle">--°</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Squat State Machine Steps -->
+          <div class="hud-rep-phase-bar">
+            <div class="phase-step active" id="step-standing">1. Standing (&gt;160°)</div>
+            <div class="phase-step" id="step-down">2. Going down (&lt;100°)</div>
+            <div class="phase-step" id="step-up">3. Up (&gt;160°)</div>
+          </div>
+        </div>
+
+        <!-- Real-Time Colour-Coded Form Warning Banner & Score Card -->
+        <div class="telemetry-card banner-card">
+          <div class="coach-hud-banner form-banner-ok" id="coach-banner">
+            <div class="coach-avatar">
+              <span class="ai-pill" id="coach-status-icon">✓</span>
+            </div>
+            <div class="coach-content">
+              <div class="coach-title-row">
+                <span class="coach-title" id="coach-title">Form Status: Optimal</span>
+                <span class="fault-tag-pill" id="fault-tag-pill" style="display: none;">Alert</span>
+              </div>
+              <p class="coach-message" id="coach-message">Ready. Stand tall in front of camera or start sample video.</p>
+            </div>
+            <div class="form-score-badge" id="form-score-badge">
+              <span class="score-label">Live Score</span>
+              <span class="score-value" id="form-score-val">100</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Biomechanical Joint Angles -->
+        <div class="telemetry-card">
+          <div class="card-header">
+            <div>
+              <h3 id="protocol-card-title">Joint Angles &amp; Symmetry</h3>
+              <span class="card-subtitle" id="protocol-card-desc">3D World Metric Kinematics</span>
+            </div>
+            <div class="symmetry-badge" id="protocol-symmetry-badge">
+              Symmetry: <strong id="protocol-symmetry-val">100%</strong>
+            </div>
+          </div>
+
+          <div class="metrics-grid" id="metrics-grid">
+            <div class="metric-item">
+              <div class="metric-info">
+                <span class="metric-name">Left Knee</span>
+                <span class="metric-range">Goal: 90°</span>
+              </div>
+              <div class="metric-value-wrap">
+                <span class="metric-value" id="metric-left-knee">--°</span>
+                <div class="meter-bar"><div class="meter-fill" id="meter-left-knee" style="width: 0%"></div></div>
+              </div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-info">
+                <span class="metric-name">Right Knee</span>
+                <span class="metric-range">Goal: 90°</span>
+              </div>
+              <div class="metric-value-wrap">
+                <span class="metric-value" id="metric-right-knee">--°</span>
+                <div class="meter-bar"><div class="meter-fill" id="meter-right-knee" style="width: 0%"></div></div>
+              </div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-info">
+                <span class="metric-name">Left Hip</span>
+                <span class="metric-range">Goal: 90°</span>
+              </div>
+              <div class="metric-value-wrap">
+                <span class="metric-value" id="metric-left-hip">--°</span>
+                <div class="meter-bar"><div class="meter-fill" id="meter-left-hip" style="width: 0%"></div></div>
+              </div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-info">
+                <span class="metric-name">Right Hip</span>
+                <span class="metric-range">Goal: 90°</span>
+              </div>
+              <div class="metric-value-wrap">
+                <span class="metric-value" id="metric-right-hip">--°</span>
+                <div class="meter-bar"><div class="meter-fill" id="meter-right-hip" style="width: 0%"></div></div>
+              </div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-info">
+                <span class="metric-name">Spine / Trunk</span>
+                <span class="metric-range">Upright: &gt; 70°</span>
+              </div>
+              <div class="metric-value-wrap">
+                <span class="metric-value" id="metric-trunk-angle">--°</span>
+                <div class="meter-bar"><div class="meter-fill" id="meter-trunk-angle" style="width: 0%"></div></div>
+              </div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-info">
+                <span class="metric-name">Left Elbow</span>
+                <span class="metric-range">Goal: 180°</span>
+              </div>
+              <div class="metric-value-wrap">
+                <span class="metric-value" id="metric-left-elbow">--°</span>
+                <div class="meter-bar"><div class="meter-fill" id="meter-left-elbow" style="width: 0%"></div></div>
+              </div>
+            </div>
+
+            <div class="metric-item" style="display: none;">
+              <span id="metric-right-elbow">--°</span>
+              <div id="meter-right-elbow"></div>
+            </div>
+          </div>
+
+          <!-- Alignment & Tilt Indicators Row -->
+          <div class="tilt-bar-row" id="tilt-bar-row">
+            <div class="tilt-chip" title="Shoulder axis tilt from horizontal">
+              Shoulder Tilt: <strong id="metric-shoulder-tilt">0°</strong>
+            </div>
+            <div class="tilt-chip" title="Pelvic hip axis tilt from horizontal">
+              Hip Tilt: <strong id="metric-hip-tilt">0°</strong>
+            </div>
+            <div class="tilt-chip baseline-chip" id="baseline-status-chip" title="3-second neutral standing calibration baseline">
+              Baseline: <strong id="baseline-status-val">Uncalibrated</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rep Form History & Faults Log -->
+        <div class="telemetry-card rep-log-card">
+          <div class="card-header">
+            <h3>Rep Form Log</h3>
+            <span class="mode-badge" id="avg-score-badge">Avg: --</span>
+          </div>
+          <div class="rep-history-list" id="rep-history-list">
+            <div class="rep-history-empty" id="rep-history-empty">
+              No completed reps yet. Complete a squat to analyze form issues.
+            </div>
+          </div>
+        </div>
+
+        <!-- Session Status & Diagnostics -->
+        <div class="telemetry-card session-card">
+          <div class="card-header">
+            <h3>Vision Engine Status</h3>
+            <span class="engine-badge" id="engine-status">Loading Model...</span>
+          </div>
+          <div class="session-stats">
+            <div class="session-stat-col">
+              <span class="stat-muted">Tracking Mode</span>
+              <span class="stat-bold" id="stat-mode">MediaPipe Vision</span>
+            </div>
+            <div class="session-stat-col">
+              <span class="stat-muted">Latency</span>
+              <span class="stat-bold" id="stat-latency">-- ms</span>
+            </div>
+            <div class="session-stat-col">
+              <span class="stat-muted">Keypoints</span>
+              <span class="stat-bold" id="stat-keypoints">0 / 33</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- View 2: Therapist Summary Viewport -->
+    <section class="therapist-viewport tab-view" id="view-therapist-summary" style="display: none;">
+      <div class="therapist-container">
+        <!-- Top Action & Title Bar -->
+        <div class="therapist-header">
+          <div class="therapist-title-wrap">
+            <h2 class="therapist-title">Therapist Clinical Summary</h2>
+            <p class="therapist-subtitle">Longitudinal rehabilitation progress tracking, biomechanical form trajectory, and session records.</p>
+          </div>
+          <div class="therapist-actions">
+            <button id="btn-save-current-session" class="btn btn-outline" title="Save active live session">
+              <span class="btn-icon">💾</span> Save Active Session
+            </button>
+            <button id="btn-seed-sample-sessions" class="btn btn-outline" title="Load sample rehabilitation sessions for preview">
+              <span class="btn-icon">✨</span> Sample Data
+            </button>
+            <button id="btn-download-csv" class="btn btn-outline" title="Export session records as CSV report">
+              <span class="btn-icon">📥</span> Download Report (CSV)
+            </button>
+            <button id="btn-clear-sessions" class="btn btn-outline btn-danger" title="Clear all stored sessions">
+              <span class="btn-icon">🗑️</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Metrics Grid -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Sessions</span>
+            <span class="kpi-val" id="kpi-total-sessions">0</span>
+            <span class="kpi-sub">Rehab sessions logged</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Cumulative Reps</span>
+            <span class="kpi-val" id="kpi-total-reps">0</span>
+            <span class="kpi-sub">Total squats evaluated</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Average Form Score</span>
+            <span class="kpi-val highlight" id="kpi-avg-score">--%</span>
+            <span class="kpi-sub">Clinical quality rating</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Most Common Issue</span>
+            <span class="kpi-val fault-text" id="kpi-top-fault">None</span>
+            <span class="kpi-sub">Primary focal area</span>
+          </div>
+        </div>
+
+        <!-- Progress Chart Card -->
+        <div class="therapist-card chart-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h3>Form Score Trajectory Over Time</h3>
+              <p class="card-desc">Chronological progression of average squat form quality across rehabilitation sessions.</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-dot"></span> Form Score (%)
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="progress-chart-canvas" width="880" height="230"></canvas>
+            <div id="chart-empty-msg" class="chart-empty-msg" style="display: none;">
+              Complete or save sessions to visualize form progression.
+            </div>
+          </div>
+        </div>
+
+        <!-- Past Sessions Table Card -->
+        <div class="therapist-card table-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h3>Past Rehabilitation Sessions</h3>
+              <p class="card-desc">Detailed logs saved locally to browser storage for clinical review.</p>
+            </div>
+            <span class="session-count-badge" id="session-count-badge">0 Sessions</span>
+          </div>
+          <div class="table-responsive">
+            <table class="therapist-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Protocol</th>
+                  <th>Total Reps</th>
+                  <th>Avg Form Score</th>
+                  <th>Most Common Issue</th>
+                </tr>
+              </thead>
+              <tbody id="therapist-sessions-tbody">
+                <!-- Dynamically populated from localStorage -->
+              </tbody>
+            </table>
+            <div id="table-empty-msg" class="table-empty-msg">
+              No sessions stored yet. Complete squats in the Live Coach and save your session, or click "Sample Data" above.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notification Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <!-- Application Logic using ES Modules -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
